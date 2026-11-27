@@ -1349,12 +1349,11 @@ if (LANG === 'en') {
     const w = isEnd(g.b);
     if (w){
       g.over = true;
-      const agent = humanSym === 1 ? O : X;
-      const rec = agent.backup(true);
+      const rx = X.backup(true), ro = O.backup(true);
       drawWin(g.b, w);
       setStatus(w === 2 ? (LANG==='en'?'<b>Draw.</b> That is the best either side can force.':'<b>Empate.</b> É o melhor que cada lado consegue garantir.') : w === humanSym ? (LANG==='en'?'<b>You win.</b> The agent lowers its values for the positions that led here.':'<b>Você ganhou.</b> O agente baixa os valores das posições que levaram até aqui.') : (LANG==='en'?`<b class="${symClass(w)}">The agent wins.</b>`:`<b class="${symClass(w)}">O agente ganhou.</b>`));
       lensEl.textContent = ''; $('turnTag').textContent = '';
-      renderTape(g.boards, g.moves, { [agent.sym]: rec }, w, 'play');
+      renderTape(g.boards, g.moves, { 1: rx, '-1': ro }, w, 'play');
       updateStats();
     }
   }
